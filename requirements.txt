@@ -1,0 +1,21 @@
+# AI-300 Lab Requirements
+# Install: pip install -r requirements.txt
+
+# Azure ML SDK v2
+azure-ai-ml>=1.16.0
+azure-identity>=1.16.0
+
+# Foundry / AI Projects
+azure-ai-projects>=1.0.0b4
+
+# MLflow (experiment tracking)
+mlflow>=2.13.0
+
+# ML / data
+scikit-learn>=1.4.0
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Notebooks (optional)
+jupyter>=1.0.0
+ipykernel>=6.29.0

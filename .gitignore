@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.env
+
+# Azure ML
+.azureml/
+outputs/
+logs/
+mlruns/
+azureml-models/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Node
+node_modules/
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# Azure credentials (NEVER commit these)
+*.json.local
+local.settings.json
+azuredeploy.parameters.local.json

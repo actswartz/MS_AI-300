@@ -1,0 +1,34 @@
+# Azure ML Command Job — submits train_with_mlflow.py to a compute cluster
+# Lab 03 — AI-300 D2.1
+#
+# Usage:
+#   az ml job create --file job.yaml --workspace-name <WS> --resource-group <RG>
+#   az ml job create --file job.yaml --workspace-name mlw-ai300-dev --resource-group rg-ai300-lab
+
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+
+display_name: lab03-mlflow-training
+experiment_name: ai300-iris-classifier
+description: "Lab 03: MLflow experiment tracking with RandomForestClassifier"
+
+# Compute: reference the cluster we deployed with Bicep
+compute: azureml:gpu-cluster-01
+
+# Environment: use a curated environment (no custom Docker needed)
+environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+
+# Command to run
+command: >-
+  python train_with_mlflow.py
+  --n_estimators ${{inputs.n_estimators}}
+  --max_depth    ${{inputs.max_depth}}
+
+inputs:
+  n_estimators: 100
+  max_depth: 5
+
+# Output: autolog saves model to mlflow-model/ under the run
+outputs:
+  default:
+    type: uri_folder
+    mode: rw_mount
